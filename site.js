@@ -3,34 +3,17 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Promo: autoplay muted loop, played only while on screen, with pause and replay.
-  const video = document.getElementById('promo-video');
-  const toggle = document.getElementById('promo-toggle');
-  const replay = document.getElementById('promo-replay');
-  if (video && toggle && replay) {
-    let wanted = !reduced.matches; // what the visitor asked for
-    let onScreen = false;
-    const label = toggle.querySelector('.mini-label');
-    const render = () => {
-      const paused = video.paused;
-      toggle.classList.toggle('is-paused', paused);
-      label.textContent = paused ? 'Play' : 'Pause';
-      toggle.setAttribute('aria-label', paused ? 'Play overview video' : 'Pause overview video');
+  const motion = document.getElementById('promo-motion');
+  const source = document.querySelector('.promo-frame picture source');
+  if (motion && source) {
+    const setMotion = animate => {
+      source.media = animate ? 'not all' : 'all';
+      motion.textContent = animate ? 'Show still' : 'Play animation';
     };
-    const sync = () => {
-      if (wanted && onScreen && !document.hidden) video.play().catch(() => { wanted = false; render(); });
-      else video.pause();
-    };
-    if (!wanted) { video.removeAttribute('autoplay'); video.pause(); }
-    video.addEventListener('play', render);
-    video.addEventListener('pause', render);
-    toggle.addEventListener('click', () => { wanted = video.paused; onScreen = true; sync(); });
-    replay.addEventListener('click', () => { video.currentTime = 0; wanted = true; onScreen = true; sync(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(video);
-    } else { onScreen = true; sync(); }
-    document.addEventListener('visibilitychange', sync);
-    render();
+    setMotion(!reduced.matches);
+    motion.hidden = false;
+    motion.addEventListener('click', () => setMotion(source.media === 'all'));
+    reduced.addEventListener('change', e => setMotion(!e.matches));
   }
 
   // Nav: mark the section in view.

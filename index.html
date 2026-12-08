@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=20261124k">
-<script src="showcase-data.js?v=20261124f" defer></script><script src="compare-data.js?v=20261125b" defer></script><script src="showcase.js?v=20261124j" defer></script><script src="site.js?v=20261124b" defer></script></head><body>
+<script src="showcase-data.js?v=20261124f" defer></script><script src="compare-data.js?v=20261125b" defer></script><script src="showcase.js?v=20261124j" defer></script><script src="site.js?v=reel1" defer></script></head><body>
 <a class="skip-link" href="#showcase">Skip to videos</a>
 <nav class="site-nav" aria-label="Page sections"><div class="nav-inner"><a class="nav-brand" href="#top">I2VT</a><div class="nav-links"><a href="#showcase">Videos</a><a href="#method">Method</a><a href="#benchmark">OpenVE++</a><a href="#results">Results</a><a href="#citation">Citation</a></div></div></nav>
 <header class="hero shell" id="top">
@@ -38,8 +38,8 @@
 </header>
 <main>
 <section class="promo shell" aria-label="Overview video">
-<div class="promo-frame"><video id="promo-video" src="media/promo/i2vt_promo.mp4?v=14" poster="media/promo/i2vt_promo.jpg?v=14" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Overview video of Image-to-Video Transfer (silent)"></video></div>
-<div class="promo-bar"><span class="promo-note">Overview video, silent</span><div class="promo-controls"><button id="promo-toggle" class="mini-button" type="button" aria-label="Pause overview video"><span class="icon" aria-hidden="true"></span><span class="mini-label">Pause</span></button><button id="promo-replay" class="mini-button" type="button" aria-label="Replay overview video from the start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="mini-label">Replay</span></button></div></div>
+<div class="promo-frame" style="aspect-ratio:12/5"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/overview/i2vt-still.jpg"><img src="media/overview/i2vt-reel.gif" width="552" height="230" style="display:block;width:100%;height:auto" alt="I2VT edits in motion, including a neon city, a greeting and lavender lightning"></picture></div>
+<div class="promo-bar"><span class="promo-note">Silent demo · Footage: Marvel Studios</span><button id="promo-motion" class="mini-button" type="button" hidden>Show still</button></div>
 </section>
 <section class="summary shell" aria-label="Summary">
 <p class="summary-text"><span data-manuscript-excerpt>We introduce Image-to-Video Transfer (<strong>I2VT</strong>), which improves pretrained video editors and expands them to new editing tasks using an image editor.</span> <span data-manuscript-excerpt>Our intuition is that an image is simply a one-frame video, so editing images well could be a foundation for editing videos well.</span> <span data-manuscript-excerpt>It enables efficient post-training with no architectural changes and no new videos, using only individual images.</span></p>
